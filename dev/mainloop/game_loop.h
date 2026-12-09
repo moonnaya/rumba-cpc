@@ -46,7 +46,7 @@ maincounter = 0;
 	#ifdef COMPRESSED_LEVELS
 		PLAY_MUSIC (levels [level].music_id);
 	#elif defined MUSIC_INGAME
-		PLAY_MUSIC (MUSIC_INGAME);
+//		PLAY_MUSIC (MUSIC_INGAME);
 	#endif
 #endif
 

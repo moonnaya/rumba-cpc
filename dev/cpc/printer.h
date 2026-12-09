@@ -718,14 +718,29 @@ void print_tile_char (void) {
 
 #if defined (COMPRESSED_LEVELS) || defined (SHOW_LEVEL_ON_SCREEN)
 	void blackout_area (void) {
+		// Clears the viewport (30x20 cells) in the name table, like the ZX
+		// version does with its attributes, and invalidates it so the next
+		// screen_update () repaints it. Without the invalidation the buffer
+		// was cleared but the screen kept what it had, and the next text was
+		// printed over the old one. The HUD (outside the viewport) is kept.
 		#asm
-				xor a
-				ld  hl, _nametable
-				ld  (hl), a
-				ld  de, _nametable+1
-				ld  bc, 767
+				ld  hl, _nametable + 32 * VIEWPORT_Y + VIEWPORT_X
+				ld  b, 20
+			.cpc_ba_row
+				push bc
+				ld  d, h
+				ld  e, l
+				inc de
+				ld  (hl), 0
+				ld  bc, 29
 				ldir
+				inc hl
+				inc hl
+				inc hl
+				pop bc
+				djnz cpc_ba_row
 		#endasm
+		invalidate_viewport ();
 	}
 #endif
 

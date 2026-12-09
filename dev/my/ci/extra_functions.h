@@ -27,23 +27,33 @@ unsigned char isDogInTarget (void) {
 	return 0;
 }
 
+// The dog's cells in the spriteset. On the CPC sprites.bin has the vacuum
+// cleaner in cells 0-7 (the player) and the dog in 8-15
+// (GENERAL_ENEMS_BASE_CELL), so the dog's frames (left 0, right 2, up 4,
+// down 6) are relative to that. The ZX Spectrum keeps them as they were.
+#ifdef CPC
+	#define DOG_BASE_CELL	GENERAL_ENEMS_BASE_CELL
+#else
+	#define DOG_BASE_CELL	0
+#endif
+
 void move_dog (void) {
 	if (_en_x < dog_target_x) {
 		_en_direction = 1;
 		_en_x ++;
-		en_an_base_frame [enit] = 2;
+		en_an_base_frame [enit] = DOG_BASE_CELL + 2;
 	} else if (_en_x > dog_target_x) {
 		_en_direction = 2;
 		_en_x --;
-		en_an_base_frame [enit] = 0;
+		en_an_base_frame [enit] = DOG_BASE_CELL + 0;
 	} else if (_en_y > dog_target_y) {
 		_en_direction = 4;
 		_en_y --;
-		en_an_base_frame [enit] = 4;
+		en_an_base_frame [enit] = DOG_BASE_CELL + 4;
 	} else if (_en_y < dog_target_y) {
 		_en_direction = 3;
 		_en_y ++;
-		en_an_base_frame [enit] = 6;
+		en_an_base_frame [enit] = DOG_BASE_CELL + 6;
 	}
 }
 
@@ -208,7 +218,17 @@ void draw_action (void) {
 }
 
 void draw_rag_status (unsigned char color) {
-	_gp_gen = ";";
+	#ifdef CPC
+		// The CPC font has the colour baked in the glyph (there is no ink):
+		// 0 nothing (blank), 7 white, 2 red, 6 yellow. The glyphs are
+		// ';' white, '<' red and '=' yellow (gfx/cpc/font.png).
+		if (color == 0) _gp_gen = " ";
+		else if (color == 2) _gp_gen = "<";
+		else if (color == 6) _gp_gen = "=";
+		else _gp_gen = ";";
+	#else
+		_gp_gen = ";";
+	#endif
 	_n = color; _x = 13; _y = 22; _t = _n;
 	print_str ();
 	screen_update ();
