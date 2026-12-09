@@ -1,0 +1,3 @@
+# The songs: one file per line, in order (song 0, 1...). The Churrera app writes it
+menu.mus
+ingame_b.mus
