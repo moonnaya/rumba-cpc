@@ -18,6 +18,7 @@ void title_screen (void) {
 		unpack ((unsigned int) (s_title), SCREEN_BUFFER);
 	#endif
 	screen_show ();
+	PLAY_MUSIC (MUSIC_TITLE);
 
 	// Waits for the player to choose the controls (keyboard or joystick),
 	// with the title tune
@@ -36,11 +37,9 @@ void title_screen (void) {
 		#endasm
 	#endif
 
+	PLAY_MUSIC (8);
 	difficulty = 255;
 	while (difficulty == 255) {
-		if (color_diff > 7) {
-			color_diff = 1;
-		}
 
 		_x = 10; _y = 9; _t = color_diff;
 		_gp_gen = "1  EASY   ";
@@ -99,4 +98,5 @@ void title_screen (void) {
 	cortina ();
 	screen_update ();
 	blackout ();
+	STOP_SOUND();
 }

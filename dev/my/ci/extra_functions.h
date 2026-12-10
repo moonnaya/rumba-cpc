@@ -515,6 +515,7 @@ void respawn_level (void) {
 	dog_pee = dogs_pee [rda] + difficulty;
 	dog_poo = dogs_poo [rda] + difficulty;
 	dog_dirty = dogs_dirty [rda] + (difficulty << 2);
+	PLAY_MUSIC (1 + n_pant / 5);
 }
 
 // "LEVEL 1 - 1", and the percentage to clean
@@ -542,6 +543,7 @@ void draw_level_text (void) {
 	print_str ();
 
 	screen_update ();
+	PLAY_MUSIC (7);
 	report_wait (150);
 	blackout_area ();
 	screen_update ();

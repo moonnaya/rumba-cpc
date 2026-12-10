@@ -5,4 +5,4 @@ draw_level_text();
 draw_scr_background ();
 invalidate_viewport ();
 respawn_level();
-PLAY_MUSIC (MUSIC_INGAME);
+//PLAY_MUSIC (1 + n_pant / 5);

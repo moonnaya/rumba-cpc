@@ -59,7 +59,7 @@ void game_over (void) {
 
 	PLAY_MUSIC (9);
 
-	rumba_wait (500);
+	report_wait (100);
 }
 
 #if defined(TIMER_ENABLE) && defined(SHOW_TIMER_OVER)

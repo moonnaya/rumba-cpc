@@ -2,7 +2,6 @@
 
 unsigned char player_direction = 0;
 
-
 // control azulejos
 unsigned char tile;
 unsigned char p_txp = 0;
@@ -14,7 +13,7 @@ unsigned char action = 0;  //0: nothing, 1 aspire, 2 wash
 
 unsigned char _en_direction = 1;
 
-
+#define MUSIC_ENDING 10
 // energia
 unsigned char battery = 0;
 unsigned char water_level = 0;

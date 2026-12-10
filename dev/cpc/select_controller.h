@@ -6,7 +6,7 @@
 // while the title tune plays, and puts those keys in cpc_KeysData.
 
 void select_controller (void) {
-	PLAY_MUSIC (MUSIC_TITLE);
+	
 
 	while (1) {
 		if (cpc_TestKey (KEY_AUX3)) {
