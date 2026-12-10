@@ -57,7 +57,7 @@ void game_over (void) {
 	_x = 10; _y = 13; _t = 48; _gp_gen = spacer; print_str ();
 	screen_update ();
 
-	rumba_sfx (2);
+	PLAY_MUSIC (9);
 
 	rumba_wait (500);
 }

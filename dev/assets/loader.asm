@@ -30,13 +30,13 @@ org $BA00
 
 ; Load binary
 
-	ld      ix, $BA00 - 18491
-	ld      de, 18491
+	ld      ix, $BA00 - 19283
+	ld      de, 19283
 	call    cpct_miniload_asm
 
 ; Depack binary
 
-	ld      hl, $BA00 - 18491
+	ld      hl, $BA00 - 19283
 	ld      de, $0400
 	call    dzx7_standard
 

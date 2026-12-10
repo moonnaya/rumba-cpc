@@ -236,20 +236,64 @@ void draw_rag_status (unsigned char color) {
 
 // Las pantallas de nivel
 
+// The curtain: tiles are cleared one by one (row by row) and the screen is
+// updated every CLEAR_GAMEZONE_STEP tiles: 1 = every tile, 5 = 30 updates,
+// 15 = a row at a time. On the CPC the updates in the curtain skip the
+// sprites (they are already cleared when the curtain runs), which is cheaper.
+#ifndef CLEAR_GAMEZONE_STEP
+	#define CLEAR_GAMEZONE_STEP	1
+#endif
+
+#ifdef CPC
+	#define curtain_update()	screen_update_nosprites ()
+#else
+	#define curtain_update()	screen_update ()
+#endif
+
 void clear_gamezone (void) {
+	unsigned char n_upd;
+
+	n_upd = 0;
 	for (rda = 0; rda < 10; rda ++) {
 		for (rdb = 0; rdb < 15; rdb ++) {
 			_x = rdb;
 			_y = rda;
 			_t = 0;
 			draw_invalidate_coloured_tile_gamearea ();
-			screen_update ();
-			//rumba_wait (1);
+			n_upd ++;
+			if (n_upd == CLEAR_GAMEZONE_STEP) {
+				n_upd = 0;
+				curtain_update ();
+			}
 		}
 	}
+	screen_update ();
 }
 
+// A pause of n FRAMES (report_wait) that does not read the keyboard at all
+// (6 halts a frame on the CPC), so it can not be cut short by a key or the
+// joystick: with espera_activa () the pauses of the level report and of the
+// level screen were being cut by any_key ().
+#ifdef CPC
+	void report_halt_frames (unsigned int frames) {
+		while (frames --) {
+			#asm
+					halt
+					halt
+					halt
+					halt
+					halt
+					halt
+			#endasm
+		}
+	}
+	#define report_wait(n)	report_halt_frames (n)
+#else
+	#define report_wait(n)	rumba_wait ((n) * 5)
+#endif
+
 void draw_info_end_level (void) {
+	PLAY_MUSIC(7);
 	#ifndef CPC
 		// The player out of the screen (on the CPC, clear_sprites took it)
 		#asm
@@ -297,7 +341,7 @@ void draw_info_end_level (void) {
 	print_str ();
 	screen_update ();
 	rumba_sfx (5);
-	rumba_wait (1250);
+	report_wait (100);
 
 	_x = 7; _y = 9; _t = 3;
 	_gp_gen = "CLEAN        @";
@@ -315,7 +359,7 @@ void draw_info_end_level (void) {
 		rumba_sfx (5);
 	}
 	screen_update ();
-	rumba_wait (1250);
+	report_wait (100);
 
 	_x = 7; _y = 10; _t = 3;
 	_gp_gen = "PENALTIES    @";
@@ -334,7 +378,7 @@ void draw_info_end_level (void) {
 		rumba_sfx (5);
 	}
 	screen_update ();
-	rumba_wait (1250);
+	report_wait (100);
 
 	_x = 7; _y = 11; _t = 3;
 	_gp_gen = "TOTAL        @";
@@ -358,17 +402,17 @@ void draw_info_end_level (void) {
 		screen_update ();
 		rumba_sfx (5);
 	}
-	rumba_wait (1250);
+	report_wait (100);
 
 	_x = 7; _y = 12; _t = 3;
-	_gp_gen = "LIFES    ";
+	_gp_gen = "LIVES    ";
 	print_str ();
 	_t = lifes;
 	_x = 18; _y = 12; _n = 2;
 	print_number_wan ();
 	screen_update ();
 	rumba_sfx (5);
-	rumba_wait (1250);
+	report_wait (100);
 
 	_x = 7; _y = 13; _t = 3;
 	_gp_gen = "PERFECTS    ";
@@ -378,7 +422,7 @@ void draw_info_end_level (void) {
 	print_number_wan ();
 	screen_update ();
 	rumba_sfx (5);
-	rumba_wait (1250);
+	report_wait (100);
 
 	if (total_perfect >= 3) {
 		lifes ++;
@@ -392,7 +436,7 @@ void draw_info_end_level (void) {
 		_x = 18; _y = 13; _n = 4;
 		print_number_wan ();
 		screen_update ();
-		rumba_wait (1250);
+		report_wait (100);
 	}
 
 	if ((percentaje_done - percentaje_penalties) >= level_percentaje_to_completed [n_pant]) {
@@ -414,7 +458,7 @@ void draw_info_end_level (void) {
 			screen_update ();
 		}
 	}
-	rumba_wait (1700);
+	report_wait (150);
 	blackout_area ();
 	screen_update ();
 }
@@ -498,8 +542,7 @@ void draw_level_text (void) {
 	print_str ();
 
 	screen_update ();
-	rumba_sfx (10);
-	rumba_wait (800);
+	report_wait (150);
 	blackout_area ();
 	screen_update ();
 }

@@ -1,3 +1,12 @@
 # The songs: one file per line, in order (song 0, 1...). The Churrera app writes it
 menu.mus
+ingame_a.mus
 ingame_b.mus
+ingame_c.mus
+ingame_d.mus
+ingame_e.mus
+ingame_f.mus
+level.mus
+main_theme.mus
+gover.mus
+ending.mus

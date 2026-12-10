@@ -1,2 +1,11 @@
 ..\mus\cpc\menu.mus
+..\mus\cpc\ingame_a.mus
 ..\mus\cpc\ingame_b.mus
+..\mus\cpc\ingame_c.mus
+..\mus\cpc\ingame_d.mus
+..\mus\cpc\ingame_e.mus
+..\mus\cpc\ingame_f.mus
+..\mus\cpc\level.mus
+..\mus\cpc\main_theme.mus
+..\mus\cpc\gover.mus
+..\mus\cpc\ending.mus

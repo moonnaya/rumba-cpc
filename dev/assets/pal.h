@@ -5,7 +5,7 @@
 const unsigned char my_inks [] = {
 	0x0D, // FFFF00FF
 	0x14, // FF000000
-	0x04, // FF000080
+	0x1C, // FF800000
 	0x15, // FF0000FF
 	0x17, // FF0080FF
 	0x1F, // FF8080FF
