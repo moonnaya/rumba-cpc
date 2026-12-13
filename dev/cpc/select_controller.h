@@ -20,6 +20,7 @@ void select_controller (void) {
 			is_joystick = 1;
 			break;
 		}
+		menu_anim_step ();
 	}
 
 	STOP_SOUND ();
