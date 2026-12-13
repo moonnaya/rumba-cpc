@@ -113,15 +113,17 @@ void update_dog_target (void) {
 
 // El marcador
 
-// The water, animated: characters 61 to 63
+// The bars, animated with characters of the font (not tiles): the water
+// alternates the characters 61 to 63, and the battery the 59 and 60
 void animate_overlay (void) {
-	if (water_level == 0) {
-		return;
-	}
-
 	rdb = water_level / 10;
 	for (rdn = 0; rdn < rdb; rdn ++) {
 		print_at_inv (22, 1 + rdn, 15, 61 + (rand () % 3));
+	}
+
+	rdb = battery / 10;
+	for (rdn = 0; rdn < rdb; rdn ++) {
+		print_at_inv (22, 21 + rdn, 6, 59 + (rand () & 1));
 	}
 }
 

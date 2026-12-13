@@ -178,6 +178,8 @@ unsigned char rand (void) {
 			;; Ahora [SEED] = HL
 
 			ld  l, e
+			ld  h, 0			; unsigned char: H was the high byte of the address of
+								; _seed (>= 0x8000 makes rand () negative as an int)
 			ret
 	#endasm
 }
