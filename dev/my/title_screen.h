@@ -88,6 +88,10 @@ void title_screen (void) {
 	screen_update ();
 	blackout ();
 
+	for (gpit = 0; gpit < SW_SPRITES_ALL; gpit ++) {
+    sp_sw [gpit].ox = 0;               // en bytes (2 píxeles)
+    sp_sw [gpit].oy = MENU_ANIM_Y;     // en líneas
+}
 	#ifdef MODE_128K
 		get_resource (TITLE_BIN, SCREEN_BUFFER);
 	#else

@@ -33,7 +33,7 @@ unsigned char has_rag = 0;  //0: no tiene, 1: tiene, 2: usado
 
 // The paths of the dogs: the points of each (in tiles), one after the other, each
 // path ending with 255; dogs_path [n]: where the path of dog n starts
-unsigned char dogs_path [] = {0, 7, 14, 24, 33, 43, 55, 65, 78, 91, 101, 114, 126, 138, 151, 164, 178, 189, 201, 211, 221};
+unsigned char dogs_path [] = {0, 7, 14, 24, 33, 43, 55, 65, 78, 91, 101, 114, 126, 138, 151, 164, 178, 189, 201, 211, 221, 233};
 unsigned char dogs_path_x [] = {
 	2, 13, 13, 3, 3, 2, 255,
 	13, 13, 3, 3, 13, 13, 255,
@@ -55,7 +55,8 @@ unsigned char dogs_path_x [] = {
 	12, 1, 1, 10, 10, 1, 13, 13, 1, 1, 12, 255,
 	13, 13, 12, 12, 14, 14, 12, 12, 13, 255,
 	13, 6, 6, 1, 1, 7, 7, 13, 13, 255,
-	13, 2, 2, 5, 5, 9, 9, 12, 12, 13, 13, 255
+	13, 2, 2, 5, 5, 9, 9, 12, 12, 13, 13, 255,
+	9, 9, 9, 255
 };
 unsigned char dogs_path_y [] = {
 	4, 4, 7, 7, 4, 4, 255,
@@ -78,16 +79,17 @@ unsigned char dogs_path_y [] = {
 	2, 2, 5, 5, 8, 8, 8, 5, 5, 2, 2, 255,
 	2, 7, 7, 5, 5, 4, 4, 2, 2, 255,
 	7, 7, 5, 5, 4, 4, 2, 2, 7, 255,
-	6, 6, 2, 2, 7, 7, 2, 2, 7, 7, 6, 255
+	6, 6, 2, 2, 7, 7, 2, 2, 7, 7, 6, 255,
+	4, 8, 4, 255
 };
 
 // Each dog: how long it sleeps and waits (in frames), and its chances (of
 // 100) of peeing, pooing and dirtying a tile
-unsigned char dogs_time_sleeping [] = {150, 150, 130, 120, 120, 120, 100, 100, 100, 100, 80, 80, 75, 75, 70, 70, 60, 60, 0, 30, 30};
-unsigned char dogs_time_waiting [] = {100, 100, 90, 90, 90, 90, 90, 80, 120, 70, 60, 50, 50, 50, 45, 60, 40, 40, 0, 30, 20};
-unsigned char dogs_pee [] = {3, 2, 4, 1, 4, 4, 0, 4, 2, 2, 4, 4, 4, 4, 3, 1, 2, 2, 0, 2, 3};
-unsigned char dogs_poo [] = {3, 0, 1, 2, 2, 4, 4, 4, 2, 2, 1, 2, 3, 3, 4, 2, 2, 2, 0, 2, 3};
-unsigned char dogs_dirty [] = {46, 46, 56, 58, 60, 60, 64, 56, 66, 66, 70, 70, 68, 74, 74, 68, 66, 66, 150, 75, 85};
+unsigned char dogs_time_sleeping [] = {150, 150, 130, 120, 120, 120, 100, 100, 100, 100, 80, 80, 75, 75, 70, 70, 60, 60, 0, 30, 30, 60};
+unsigned char dogs_time_waiting [] = {100, 100, 90, 90, 90, 90, 90, 80, 120, 70, 60, 50, 50, 50, 45, 60, 40, 40, 0, 30, 20, 40};
+unsigned char dogs_pee [] = {3, 2, 4, 1, 4, 4, 0, 4, 2, 2, 4, 4, 4, 4, 3, 1, 2, 2, 0, 2, 3, 0};
+unsigned char dogs_poo [] = {3, 0, 1, 2, 2, 4, 4, 4, 2, 2, 1, 2, 3, 3, 4, 2, 2, 2, 0, 2, 3, 2};
+unsigned char dogs_dirty [] = {46, 46, 56, 58, 60, 60, 64, 56, 66, 66, 70, 70, 68, 74, 74, 68, 66, 66, 150, 75, 85, 66};
 
 // The dog of this screen (respawn_level loads it)
 unsigned char *dog_path_x, *dog_path_y;
@@ -111,7 +113,7 @@ unsigned char level_battery [] = {100, 100, 100, 100, 100, 100, 100, 100, 100, 1
 unsigned char level_water_level [] = {50, 50, 50, 100, 100, 50, 50, 50, 100, 70, 30, 50, 50, 50, 100, 100, 50, 60, 50, 50, 70, 0, 50, 100, 30, 40, 30, 30, 50, 40};
 unsigned char level_player_x [] = {4, 5, 2, 11, 11, 5, 13, 1, 11, 5, 1, 5, 7, 13, 2, 10, 1, 1, 6, 1, 3, 11, 9, 13, 13, 2, 12, 6, 13, 9};
 unsigned char level_player_y [] = {4, 5, 5, 3, 3, 6, 4, 6, 2, 3, 2, 5, 3, 6, 1, 3, 4, 3, 7, 2, 6, 8, 7, 8, 8, 6, 3, 2, 2, 7};
-unsigned char level_dog [] = {255, 255, 255, 255, 0, 1, 2, 3, 4, 5, 6, 7, 8, 255, 9, 10, 11, 12, 13, 14, 15, 255, 16, 17, 255, 255, 255, 18, 19, 20};
+unsigned char level_dog [] = {255, 255, 255, 255, 0, 1, 2, 3, 4, 5, 6, 7, 8, 255, 9, 10, 11, 12, 13, 14, 15, 21, 16, 17, 255, 255, 255, 18, 19, 20};
 unsigned char tiles_to_clean_level = 0;
 unsigned char total_perfect = 0;
 

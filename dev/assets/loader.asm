@@ -16,27 +16,27 @@ org $BA00
 
 ; Load screen 
 
-	ld      ix, $BA00 - 2613
-	ld      de, 2613
+	ld      ix, $BA00 - 2602
+	ld      de, 2602
 	call    cpct_miniload_asm
 
 	call setPal
 
 ; Depack screen
 
-	ld      hl, $BA00 - 2613
+	ld      hl, $BA00 - 2602
 	ld      de, $C000
 	call    dzx7_standard
 
 ; Load binary
 
-	ld      ix, $BA00 - 20020
-	ld      de, 20020
+	ld      ix, $BA00 - 20070
+	ld      de, 20070
 	call    cpct_miniload_asm
 
 ; Depack binary
 
-	ld      hl, $BA00 - 20020
+	ld      hl, $BA00 - 20070
 	ld      de, $0400
 	call    dzx7_standard
 

@@ -11,6 +11,7 @@ void main (void) {
 	#else
 		#include "speccy/machine_init.h"
 	#endif
+	game_ending();
 
 	while (1) {
 		#ifdef ACTIVATE_SCRIPTING
